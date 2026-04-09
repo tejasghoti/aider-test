@@ -1,3 +1,4 @@
+import math
 def add(x, y):
     return x + y
 
@@ -13,14 +14,21 @@ def divide(x, y):
     else:
         return x / y
 
+def square_root(x):
+    if x < 0:
+        return "Error: Square root of negative number is not allowed"
+    else:
+        return math.sqrt(x)
+
 def main():
     print("Simple Calculator")
     print("1. Addition")
     print("2. Subtraction")
     print("3. Multiplication")
     print("4. Division")
+    print("5. Square Root")
 
-    choice = input("Enter your choice (1/2/3/4): ")
+    choice = input("Enter your choice (1/2/3/4/5): ")
 
     if choice in ('1', '2', '3', '4'):
         num1 = float(input("Enter first number: "))
@@ -38,6 +46,11 @@ def main():
         elif choice == '4':
             result = divide(num1, num2)
             print(num1, "/", num2, "=", result)
+
+    elif choice == '5':
+        num = float(input("Enter a number: "))
+        result = square_root(num)
+        print("Square root of", num, "=", result)
 
     else:
         print("Invalid Input")
